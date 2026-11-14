@@ -1,0 +1,24 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Environment variables
+.env
+
+# Allure Reports
+allure-results/
+allure-report/
+
+# Application Logs
+logs/
+*.log
+
+# Sensitive Test Data
+testdata/TestData.xlsx
+testdata/ClientAppPO.test-data.json
+utils/ClientAppPO.test-data.json
