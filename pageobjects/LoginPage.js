@@ -1,5 +1,6 @@
 class LoginPage{
 
+    // login page object - handles login page element and actions
 constructor(page){
 this.page = page;
  this.userEmail = page.locator("#userEmail");
