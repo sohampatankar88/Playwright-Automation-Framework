@@ -7,11 +7,11 @@ const {DashboardFlow} = require('../flows/DashboardFlow');
 const {LoginFlow} = require('../flows/LoginFlow');
 */
 
-
+/*
 //Read data from json file
 const dataset = JSON.parse(JSON.stringify(require("../testdata/ClientAppPO.test-data.json")));
+*/
 
-/*
 // Read credentials from .env file
 const dataset = {
 
@@ -22,7 +22,7 @@ const dataset = {
 username: process.env.APP_USERNAME,
 password: process.env.APP_PASSWORD
 }
-*/
+
 
 
 test('@verify user can search product and add to cart', async ({ page, loginFlow, dashboardFlow }) => {
