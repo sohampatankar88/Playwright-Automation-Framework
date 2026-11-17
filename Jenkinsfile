@@ -1,11 +1,10 @@
 
 pipeline {
     agent any
-    
+
     triggers {
     pollSCM('H/1 * * * *')
             }
-
      environment {
         ENV = 'QA'
         QA_BASE_URL = 'https://rahulshettyacademy.com/client/#/auth/login'
