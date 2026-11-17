@@ -5,7 +5,7 @@ pipeline {
     triggers {
     pollSCM('H/1 * * * *')
             }
-            
+
      environment {
         ENV = 'QA'
         QA_BASE_URL = 'https://rahulshettyacademy.com/client/#/auth/login'
@@ -46,8 +46,17 @@ pipeline {
     }
 
     post {
-        always {
-            archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
-        }
+    always {
+        archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
+
+        publishHTML(target: [
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'Playwright HTML Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: true
+        ])
     }
+}
 }
