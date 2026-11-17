@@ -2,6 +2,12 @@
 pipeline {
     agent any
 
+     environment {
+        ENV = 'QA'
+        QA_BASE_URL = 'https://rahulshettyacademy.com/client/#/auth/login'
+       
+        }
+
     stages {
 
         stage('Checkout') {
@@ -22,11 +28,17 @@ pipeline {
             }
         }
 
-        stage('Run Playwright Tests') {
-            steps {
-                bat 'npx playwright test'
-            }
+       stage('Run Playwright Tests') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'app-login',
+            usernameVariable: 'APP_USERNAME',
+            passwordVariable: 'APP_PASSWORD'
+        )]) {
+            bat 'npx playwright test'
         }
+    }
+}
     }
 
     post {
