@@ -64,10 +64,9 @@ The framework currently includes:
 - Screenshot capture on test failure.
 - Video capture on test failure.
 - Trace capture on test failure.
-- Git and GitHub source-control workflow (to be completed as part of the planned setup).
-- Jenkins CI execution (to be configured as part of the planned setup).
-
-> **Implementation status:** Git/GitHub and Jenkins instructions are included below so they can be followed during implementation. Do not describe Jenkins as already configured until a Jenkins job has been created and a successful pipeline run has been completed.
+- Git and GitHub source control with feature branches and pull requests.
+- CI with GitHub Actions: tests run automatically on every push and pull request.
+- Jenkins pipeline configured and executed on a local Jenkins instance.
 
 ---
 
@@ -1327,7 +1326,7 @@ Jenkins is an automation server. It can run the Playwright test suite automatica
 
 For example, Jenkins can be configured to run tests when code is pushed to GitHub or when a build is started.
 
-**Important:** The instructions in this section describe the planned Jenkins setup. The framework should be marked as Jenkins-integrated only after the Jenkins job or pipeline has been configured and successfully executed.
+**Note:** Jenkins has been configured and run on a local Jenkins instance for this project. The steps below describe that setup.
 
 ### 14.1 What is CI?
 
@@ -1554,15 +1553,12 @@ Based on the current project work, the framework includes:
 
 ### 16.2 Git and GitHub
 
-Git and GitHub setup is documented in this README.
+Source code is managed with Git and hosted on GitHub. Changes are developed on feature branches and merged through pull requests.
 
-Complete the local Git initialization, first commit, GitHub repository connection, and push. After that, update this section to confirm the repository is available.
+### 16.3 Continuous Integration (CI)
 
-### 16.3 Jenkins
-
-Jenkins setup and pipeline instructions are documented in this README.
-
-Complete the Jenkins installation or access, job configuration, secure environment variables, test execution, and report archiving. After a successful run, update this section to confirm Jenkins CI execution is working.
+- **GitHub Actions:** a workflow in `.github/workflows` runs the Playwright test suite automatically on every push and pull request. Credentials are provided through environment variables, not hardcoded.
+- **Jenkins:** a Jenkins pipeline has been configured and executed on a local Jenkins instance to run the Playwright test suite (see section 14).
 
 ### 16.4 Possible future enhancements
 
