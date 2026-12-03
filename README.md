@@ -1670,3 +1670,4 @@ It also includes environment selection, cross-browser execution, logging, error 
 Git and GitHub can be used to manage and share framework source code. Jenkins can be used to run the test suite automatically as part of a CI pipeline.
 
 The framework can be expanded with additional test scenarios, API automation, more data-driven tests, and further CI/CD capabilities as the project grows.
+Git Polling Integration - Jenkins automatically checks GitHub for new commits.
